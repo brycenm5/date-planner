@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light — warm ivory & wine */
+  --canvas: 250 246 240;     /* #FAF6F0 */
+  --surface: 255 253 251;    /* #FFFDFB */
+  --surface-2: 248 241 233;  /* #F8F1E9 */
+  --ink: 26 23 20;           /* #1A1714 */
+  --muted: 107 97 87;        /* #6B6157 */
+  --line: 233 224 212;       /* #E9E0D4 */
+  --accent: 178 58 72;       /* #B23A48 wine */
+  --accent-soft: 230 201 192;/* #E6C9C0 */
+  --gold: 201 145 78;        /* #C9914E */
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark — warm near-black & vivid rose */
+  --canvas: 21 17 15;        /* #15110F */
+  --surface: 31 26 23;       /* #1F1A17 */
+  --surface-2: 39 32 28;     /* #27201C */
+  --ink: 245 238 230;        /* #F5EEE6 */
+  --muted: 168 156 142;      /* #A89C8E */
+  --line: 51 42 36;          /* #332A24 */
+  --accent: 224 86 106;      /* #E0566A */
+  --accent-soft: 74 44 48;   /* #4A2C30 */
+  --gold: 214 167 110;       /* #D6A76E */
+
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100%;
+}
+
+/* Subtle paper-grain atmosphere */
+.bg-grain {
+  background-image: radial-gradient(
+    rgb(var(--ink) / 0.025) 1px,
+    transparent 1px
+  );
+  background-size: 4px 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 999px;
+}
+
+/* Inputs */
+.field {
+  @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink
+    placeholder:text-muted/60 outline-none transition
+    focus:border-accent focus:ring-2 focus:ring-accent/20;
+}
+
+.label {
+  @apply mb-1.5 block text-sm font-semibold text-ink;
+}
+
+/* Leaflet popups themed to match */
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  box-shadow: 0 18px 50px rgba(40, 20, 15, 0.18) !important;
+}
+.leaflet-container {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  background: rgb(var(--surface-2));
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
